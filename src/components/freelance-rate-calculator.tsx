@@ -163,6 +163,18 @@ export function FreelanceRateCalculator() {
               onChange={(profitMargin) => patch({ profitMargin })}
               suffix="%"
             />
+            {parseNumber(state.profitMargin) >= 100 && (
+              <p className="text-xs leading-snug text-loss">
+                A 100% margin would mean no costs and no income left in the
+                rate. Use a figure under 100.
+              </p>
+            )}
+            {parseNumber(state.profitMargin) < 0 && (
+              <p className="text-xs leading-snug text-muted-foreground">
+                A negative margin lowers the rate: you are pricing below
+                income plus costs.
+              </p>
+            )}
           </Field>
         </div>
       </Panel>

@@ -328,7 +328,8 @@ export interface RaiseMathLine {
 
 function formulaNumber(value: number): string {
   if (!Number.isFinite(value)) return "—";
-  return String(Number(value.toFixed(2)));
+  if (Number.isInteger(value)) return String(value);
+  return value.toFixed(8).replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
 }
 
 function formulaCount(value: number): string {

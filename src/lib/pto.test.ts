@@ -46,6 +46,12 @@ describe("periodsElapsed", () => {
     expect(periodsElapsed(d("2026-01-01"), d("2026-02-16"), "semimonthly")).toBe(3);
   });
 
+  it("clamps a month-end start so February does not overflow into March", () => {
+    // 31 Jan + 1 month is 28 Feb, not 3 Mar. By 16 Mar the half-month
+    // credit after that anniversary has landed: two whole-month halves + 1.
+    expect(periodsElapsed(d("2026-01-31"), d("2026-03-16"), "semimonthly")).toBe(3);
+  });
+
   it("counts whole years", () => {
     expect(periodsElapsed(d("2026-01-01"), d("2026-12-31"), "annual")).toBe(0);
     expect(periodsElapsed(d("2026-01-01"), d("2027-01-01"), "annual")).toBe(1);

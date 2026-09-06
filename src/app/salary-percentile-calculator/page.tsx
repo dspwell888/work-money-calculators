@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What does a salary percentile mean?",
-    a: "It is the share of a group earning less than you. At the 60th percentile, 60% of the set earns less and 40% earns more. The number is only as meaningful as the set it is measured against — a percentile with no stated data source behind it means nothing at all.",
+    a: "It is the share of a group earning less than you. At the 60th percentile, 60% of the set earns less and 40% earns more. On a list this site uses mid-rank: ties are split in half, so the lowest salary is not reported as zero if someone else matches it. The number is only as meaningful as the set it is measured against — a percentile with no stated data source behind it means nothing at all.",
   },
   {
     q: "Why does this calculator not know what my job pays?",

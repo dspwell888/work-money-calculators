@@ -66,7 +66,7 @@ describe("retro pay — salary", () => {
     expect(r.increasePercent).toBeCloseTo(5, 9);
   });
 
-  it("falls back to 26 periods rather than dividing by zero", () => {
+  it("does not invent 26 periods a year when none were given", () => {
     const r = computeRetroPay({
       basis: "salary",
       oldRate: 60000,
@@ -76,7 +76,8 @@ describe("retro pay — salary", () => {
       periodsPerYear: 0,
     });
     expect(Number.isFinite(r.backPay)).toBe(true);
-    expect(r.differencePerUnit).toBeCloseTo(3000 / 26, 6);
+    expect(r.differencePerUnit).toBe(0);
+    expect(r.backPay).toBe(0);
   });
 });
 

@@ -51,8 +51,17 @@ export function computeRetroPay(i: RetroInput): RetroResult {
 
   // Salary basis: convert both annual figures to per-period pay, then multiply
   // by the number of periods that were paid at the old rate.
-  const perYear = i.periodsPerYear > 0 ? i.periodsPerYear : 26;
-  const differencePerUnit = (i.newRate - i.oldRate) / perYear;
+  if (i.periodsPerYear <= 0) {
+    return {
+      differencePerUnit: 0,
+      units: i.periods,
+      unitLabel: "pay periods",
+      backPay: 0,
+      increasePercent:
+        i.oldRate === 0 ? 0 : ((i.newRate - i.oldRate) / i.oldRate) * 100,
+    };
+  }
+  const differencePerUnit = (i.newRate - i.oldRate) / i.periodsPerYear;
   return {
     differencePerUnit,
     units: i.periods,

@@ -232,19 +232,31 @@ export function HourlySalaryCalculator() {
             <p className="mt-auto text-xs leading-relaxed text-muted-foreground">
               {toSalary
                 ? "An hourly rate only becomes a salary once you fix the hours and the weeks. Change either and the annual figure moves."
-                : "Salary to hourly is the same sum in reverse: the annual figure spread over the hours you actually work."}
+                : "Salary to hourly solves for the base rate. Overtime hours count at their multiplier; unpaid days reduce the paid weeks."}
             </p>
           </div>
 
           <div className="flex flex-col">
             <Headline
-              kicker={toSalary ? "Annual salary" : "Hourly rate"}
+              kicker={
+                toSalary
+                  ? "Annual salary"
+                  : result.overtimeAnnual > 0
+                    ? "Base hourly rate"
+                    : "Hourly rate"
+              }
               value={
                 toSalary
                   ? formatCurrency(result.annual, true)
                   : formatCurrency(result.hourly)
               }
-              unit={toSalary ? "a year, gross" : "an hour, gross"}
+              unit={
+                toSalary
+                  ? "a year, gross"
+                  : result.overtimeAnnual > 0
+                    ? "base rate, gross"
+                    : "an hour, gross"
+              }
               delta={
                 <>
                   {result.paidHoursPerYear.toFixed(0)} paid hours a year

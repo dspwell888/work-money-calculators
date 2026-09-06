@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "How do I work out my hourly rate from a salary?",
-    a: "Divide the annual salary by the total hours you work in a year. On $52,000 across 40 hours a week and 52 weeks, that is 2,080 hours, giving $25 an hour. Switch to Salary → hourly above and it does this for you, including the effect of unpaid time off.",
+    a: "Without overtime, divide the annual salary by paid hours in the year. On $52,000 across 40 hours a week and 52 weeks, that is 2,080 hours, giving $25 an hour. If you also work regular overtime, this calculator solves for the base rate so overtime at its multiplier still totals the annual figure — not salary divided by clock hours. Unpaid days off reduce the paid weeks first.",
   },
   {
     q: "How many working hours are in a year?",

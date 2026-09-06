@@ -22,7 +22,9 @@ import {
   formatDecimal,
   formatWords,
   fromDecimalToMinute,
+  parseTimeEntry,
   sumSignedDurations,
+  toDecimal,
   type DurationSign,
   type SignedDuration,
 } from "@/lib/time-decimal";
@@ -117,7 +119,7 @@ export function HoursMinutesCalculator() {
 
   const total = adding ? sum.total : (between ?? 0);
   const crossesMidnight =
-    !adding && between !== null && state.to <= state.from;
+    !adding && between !== null && clockIsAtOrBefore(state.to, state.from);
 
   const rows = adding
     ? [
@@ -359,4 +361,11 @@ function buildSummary(
     `Total: ${formatClock(fromDecimalToMinute(total))} = ${formatDecimal(total)} decimal hours = ${Math.round(total * 60)} minutes`,
   );
   return lines.join("\n");
+}
+
+function clockIsAtOrBefore(to: string, from: string): boolean {
+  const a = parseTimeEntry(from);
+  const b = parseTimeEntry(to);
+  if (!a || !b) return false;
+  return toDecimal(b) <= toDecimal(a);
 }

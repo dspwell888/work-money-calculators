@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, Link2, Plus, X } from "lucide-react";
+import { Check, Copy, Link2, Plus, Printer, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -555,7 +555,7 @@ export function RaiseCalculator() {
         </div>
       </Panel>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 print:hidden">
         <CopyButton
           getValue={() => summary}
           idleLabel="Copy summary"
@@ -571,6 +571,15 @@ export function RaiseCalculator() {
           icon={<Link2 className="size-3.5" />}
           variant="outline"
         />
+        <Button
+          variant="outline"
+          size="lg"
+          className="rounded-sm"
+          onClick={() => window.print()}
+        >
+          <Printer className="size-3.5" />
+          Print
+        </Button>
       </div>
     </div>
   );
@@ -729,6 +738,22 @@ function PeriodBreakdown({
                 {formatCurrency(applyEstimatedRate(result.newAnnual, taxRate))}
               </td>
               <td className="py-2 pr-5 sm:pr-7" />
+            </tr>
+          )}
+          {result.increaseAnnual !== 0 && (
+            <tr className="border-t border-[var(--rule)]">
+              <th
+                scope="row"
+                className="py-2 pr-3 pl-5 text-left font-normal text-muted-foreground sm:pl-7"
+              >
+                Five-year extra if pay stays put
+              </th>
+              <td className="py-2 text-right font-mono tabular-nums">
+                {formatSigned(result.increaseAnnual * 5)}
+              </td>
+              <td className="py-2 pr-5 pl-3 text-right font-mono text-[0.8125rem] text-muted-foreground tabular-nums sm:pr-7">
+                not a forecast
+              </td>
             </tr>
           )}
         </tbody>

@@ -127,10 +127,21 @@ export function periodsElapsed(
  */
 const HALF_MONTH_DAYS = 14;
 
+function addUtcMonthsClamped(date: Date, months: number): Date {
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth();
+  const day = date.getUTCDate();
+  const first = new Date(Date.UTC(year, month + months, 1));
+  const lastDay = new Date(
+    Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0),
+  ).getUTCDate();
+  first.setUTCDate(Math.min(day, lastDay));
+  return first;
+}
+
 function halfMonthBonus(start: Date, asOf: Date): number {
   const months = wholeMonthsBetween(start, asOf);
-  const anniversary = new Date(start.getTime());
-  anniversary.setUTCMonth(anniversary.getUTCMonth() + months);
+  const anniversary = addUtcMonthsClamped(start, months);
   const daysSince = Math.floor(
     (asOf.getTime() - anniversary.getTime()) / MS_PER_DAY,
   );
@@ -182,4 +193,3 @@ export function formatBalance(value: number, unit: BalanceUnit): string {
   const rounded = Math.round(value * 100) / 100;
   return `${rounded} ${unit === "hours" ? "h" : rounded === 1 ? "day" : "days"}`;
 }
-

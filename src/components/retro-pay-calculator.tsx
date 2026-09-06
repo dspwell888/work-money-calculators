@@ -182,6 +182,12 @@ export function RetroPayCalculator() {
               </div>
             )}
 
+            {!hourly && parseNumber(state.periodsPerYear) <= 0 && (
+              <p className="text-xs leading-snug text-loss">
+                Periods a year has to be a positive number. 26 is fortnightly,
+                24 is twice a month, 12 is monthly.
+              </p>
+            )}
             <p className="mt-auto text-xs leading-relaxed text-muted-foreground">
               {hourly
                 ? "Count every hour paid at the old rate, including overtime hours — though overtime owed at the new rate is worth checking separately, since the premium moves too."
