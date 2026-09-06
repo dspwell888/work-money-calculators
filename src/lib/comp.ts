@@ -105,7 +105,7 @@ export function percentileFromBreakpoints(
   salary: number,
 ): PercentileFromBreakpoints | null {
   const clean = breakpoints
-    .filter((b) => Number.isFinite(b.salary) && Number.isFinite(b.percentile))
+    .filter((b) => Number.isFinite(b.salary) && b.salary > 0 && Number.isFinite(b.percentile))
     .sort((a, b) => a.salary - b.salary);
   if (clean.length === 0) return null;
 

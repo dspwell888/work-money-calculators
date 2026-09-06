@@ -128,6 +128,14 @@ describe("percentileFromBreakpoints", () => {
   it("returns null with no breakpoints", () => {
     expect(percentileFromBreakpoints([], 50000)).toBeNull();
   });
+
+  it("ignores a leftover $0 breakpoint instead of interpolating through it", () => {
+    const withZero = [...survey, { id: "e", percentile: 95, salary: 0 }];
+    const r = percentileFromBreakpoints(withZero, 50000)!;
+    expect(r.percentile).toBe(25);
+    expect(r.clamped).toBe(true);
+    expect(r.lower).toBeNull();
+  });
 });
 
 /* ---------------------------------------------------------------- */

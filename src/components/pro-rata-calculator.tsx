@@ -121,11 +121,11 @@ export function ProRataCalculator() {
     },
     {
       label: "Per month",
-      value: formatCurrency(proRata / 12),
+      value: formatCurrency((byHours ? proRata : fullTime) / 12),
     },
     {
       label: "Per week",
-      value: formatCurrency(proRata / 52),
+      value: formatCurrency((byHours ? proRata : fullTime) / 52),
     },
   ];
 
@@ -227,7 +227,7 @@ export function ProRataCalculator() {
             <Headline
               kicker="Pro rata salary"
               value={formatCurrency(proRata, true)}
-              unit="a year"
+              unit={byHours ? "a year" : `for ${served} ${state.unit}`}
               delta={
                 <>
                   {(fraction * 100).toFixed(1)}% of full time
@@ -282,9 +282,17 @@ function buildSummary(
       : `Basis: ${state.served} ${state.unit} out of ${TERM_UNIT_TOTAL[state.unit]}`,
   );
   lines.push("");
-  lines.push(`Pro rata salary: ${formatCurrency(proRata, true)} a year`);
+  lines.push(
+    state.basis === "hours"
+      ? `Pro rata salary: ${formatCurrency(proRata, true)} a year`
+      : `Pro rata pay: ${formatCurrency(proRata, true)} for ${state.served} ${state.unit}`
+  );
   lines.push(`  Share of full time: ${(fraction * 100).toFixed(1)}%`);
-  lines.push(`  Per month: ${formatCurrency(proRata / 12)}`);
-  lines.push(`  Per week: ${formatCurrency(proRata / 52)}`);
+  lines.push(
+    `  Per month: ${formatCurrency((state.basis === "hours" ? proRata : fullTime) / 12)}`
+  );
+  lines.push(
+    `  Per week: ${formatCurrency((state.basis === "hours" ? proRata : fullTime) / 52)}`
+  );
   return lines.join("\n");
 }

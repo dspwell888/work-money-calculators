@@ -292,7 +292,7 @@ export function PtoCalculator() {
               <Field
                 label="Annual cap"
                 htmlFor="cap"
-                hint="Most you can hold at once. 0 for no cap"
+                hint="Most you can hold at once. Applied to the year-end balance. 0 for no cap"
               >
                 <PlainInput
                   id="cap"

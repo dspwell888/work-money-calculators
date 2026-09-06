@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "What does an annual cap do to my balance?",
-    a: "A cap limits how much you can hold at once, not how much you can earn in a year. Once your balance reaches the cap, further accrual is lost until you take time off and drop back below it. Enter your cap and the calculator shows exactly how much has been forfeited — which is usually the moment people book a holiday.",
+    a: "A cap limits how much you can hold at once, not how much you can earn in a year. Once your balance reaches the cap, further accrual is lost until you take time off and drop back below it. This calculator applies the cap to the year-end balance, then subtracts time already used — so the forfeited figure is an upper bound if you took days off during the year. Without each usage date it cannot say exactly when the cap was hit.",
   },
   {
     q: "How do I calculate a PTO payout?",
