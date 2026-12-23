@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/salary-increase-calculator/";
 
 export const metadata: Metadata = {
-  title: "Salary Increase Calculator — Work Out Your Pay Raise",
+  title: "Salary Increase Calculator: Pay Raise",
   description:
     "Free salary increase calculator. Enter your current pay and a raise percentage, a flat pay increase, or a target salary — and see your new pay per hour, week, month, and year. Compare up to three raise scenarios side by side.",
   alternates: { canonical: PATH },
@@ -44,11 +44,11 @@ const FAQS = [
   },
   {
     q: "Does this calculator work out my pay after tax?",
-    a: "No, and that is deliberate. This tool does not use tax tables, withholding rules, or rates for any country or state, because those change constantly and a wrong number here would cost you real money. There is an optional field where you can type your own effective deduction rate — read it off your payslip — to see a rough scenario estimate. Treat it as arithmetic on a number you supplied, not as a tax calculation.",
+    a: "No, and that is deliberate. This tool does not use tax tables, withholding rules, or rates for any country or state, because those change constantly and a wrong number here would cost you real money. There is an optional field where you can type your own effective deduction rate — read it off your pay stub — to see a rough scenario estimate. Treat it as arithmetic on a number you supplied, not as a tax calculation.",
   },
   {
     q: "What is a real raise, and why can a pay rise leave you worse off?",
-    a: "A real raise is what is left of your increase once prices are taken out of it. If your pay goes up 3% while prices go up 4%, the number on your payslip is bigger but it buys less than last year's did — a nominal rise and a real-terms pay cut at the same time. The After inflation panel above shows both figures and the change in buying power in money, so the gap is visible rather than something you have to feel.",
+    a: "A real raise is what is left of your increase once prices are taken out of it. If your pay goes up 3% while prices go up 4%, the number on your pay stub is bigger but it buys less than last year's did — a nominal rise and a real-terms pay cut at the same time. The After inflation panel above shows both figures and the change in buying power in money, so the gap is visible rather than something you have to feel.",
   },
   {
     q: "How do you work out the inflation-adjusted raise?",

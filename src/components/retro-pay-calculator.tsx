@@ -184,14 +184,14 @@ export function RetroPayCalculator() {
 
             {!hourly && parseNumber(state.periodsPerYear) <= 0 && (
               <p className="text-xs leading-snug text-loss">
-                Periods a year has to be a positive number. 26 is fortnightly,
+                Periods a year has to be a positive number. 26 is biweekly,
                 24 is twice a month, 12 is monthly.
               </p>
             )}
             <p className="mt-auto text-xs leading-relaxed text-muted-foreground">
               {hourly
                 ? "Count every hour paid at the old rate, including overtime hours — though overtime owed at the new rate is worth checking separately, since the premium moves too."
-                : "Count the pay periods that went out at the old salary. Most US employers run 26 fortnightly periods; monthly payroll is 12."}
+                : "Count the pay periods that went out at the old salary. Most US employers run 26 biweekly periods; monthly payroll is 12."}
             </p>
           </div>
 

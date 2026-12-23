@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/prevailing-wage-calculator/";
 
 export const metadata: Metadata = {
-  title: "Prevailing Wage Calculator — Base Rate Plus Fringe",
+  title: "Prevailing Wage Calculator: Base + Fringe",
   description:
     "A free prevailing wage calculator. Enter the base and fringe rates from your wage determination, credit the benefits you provide, and get the cash owed including overtime handled correctly.",
   alternates: { canonical: PATH },
@@ -52,6 +52,14 @@ const FAQS = [
   },
 ];
 
+const SOURCES = [
+  {
+    label: "U.S. Department of Labor: Fact Sheet #66E, Fringe Benefit Requirements",
+    href: "https://www.dol.gov/agencies/whd/fact-sheets/66E-DBRA-compliance-fringe-benefit-requirements",
+    note: "How fringe benefits are credited, and why they stay out of the overtime premium.",
+  },
+];
+
 export default function PrevailingWageCalculatorPage() {
   return (
     <ToolPage
@@ -86,6 +94,7 @@ export default function PrevailingWageCalculatorPage() {
         ],
       }}
       faqs={FAQS}
+      sources={SOURCES}
     >
       <PrevailingWageCalculator />
     </ToolPage>

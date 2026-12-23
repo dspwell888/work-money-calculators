@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/shift-differential-calculator/";
 
 export const metadata: Metadata = {
-  title: "Shift Differential Calculator — Night, Evening and Weekend Premiums",
+  title: "Shift Differential Calculator: Night Pay",
   description:
     "A free shift differential calculator. Set your base rate, add a percentage or flat premium for each shift, and see the rate per shift, the total premium, and your blended hourly rate.",
   alternates: { canonical: PATH },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is a shift differential?",
-    a: "A premium paid for working an unsociable shift — nights, evenings, weekends, or public holidays. It is added to your base hourly rate for the hours falling in that shift, and it is separate from overtime: you can be paid a differential without working a single extra hour.",
+    a: "A premium paid for working a less desirable shift — nights, evenings, weekends, or public holidays. It is added to your base hourly rate for the hours falling in that shift, and it is separate from overtime: you can be paid a differential without working a single extra hour.",
   },
   {
     q: "How do I calculate shift differential pay?",
@@ -36,11 +36,11 @@ const FAQS = [
   },
   {
     q: "Does overtime get calculated on the differential rate?",
-    a: "Often it does, because many agreements base overtime on the rate actually being worked rather than the plain base rate. This calculator prices the shifts themselves — for overtime on top, take the shift rate it produces and use the time and a half calculator.",
+    a: "Under US federal law, yes: shift differentials are part of the regular rate that overtime is calculated on. If you worked at several rates in one week, the regular rate is generally the weighted average, which is the blended rate shown above. Take that figure to the time and a half calculator to price the overtime hours.",
   },
   {
     q: "What is the blended rate for?",
-    a: "It is the total divided by all the hours: what your whole roster averages per hour once the premiums are in. It is the number to compare against a day-shift job with a higher base rate and no differential, because comparing base rates alone will tell you the wrong thing.",
+    a: "It is the total divided by all the hours: what your whole schedule averages per hour once the premiums are in. It is the number to compare against a day-shift job with a higher base rate and no differential, because comparing base rates alone will tell you the wrong thing.",
   },
   {
     q: "Am I entitled to a shift differential?",
@@ -52,20 +52,33 @@ const FAQS = [
   },
 ];
 
+const SOURCES = [
+  {
+    label: "U.S. Department of Labor: Fact Sheet #54, Health Care and Overtime",
+    href: "https://www.dol.gov/agencies/whd/fact-sheets/54-healthcare-overtime",
+    note: "Includes a worked example of overtime with evening and night differentials.",
+  },
+  {
+    label: "U.S. Department of Labor: Fact Sheet #56A, Regular Rate of Pay",
+    href: "https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate",
+    note: "Which payments count toward the rate that overtime is calculated on.",
+  },
+];
+
 export default function ShiftDifferentialCalculatorPage() {
   return (
     <ToolPage
       slug="shift-differential-calculator"
       kicker="Shift work · Free tool"
       title={"Shift Differential\nCalculator"}
-      lead="Set your base rate, add the premium each shift attracts as a percentage or a flat amount, and see the rate per shift, the total premium, and what the whole roster averages per hour."
+      lead="Set your base rate, add the premium each shift attracts as a percentage or a flat amount, and see the rate per shift, the total premium, and what the whole schedule averages per hour."
       methodsHeading="Percentage or flat, and why it matters"
       methodsLead="The same differential written two ways produces very different money at different base rates. Getting the form right is as important as getting the number right."
       methods={[
         {
           n: "I",
           title: "Percentage premium",
-          body: "A share of your base rate, so it scales with pay rises. Ten percent on $20 is $2 an hour; on $35 it is $3.50. Common in healthcare and unionised workplaces.",
+          body: "A share of your base rate, so it scales with raises. Ten percent on $20 is $2 an hour; on $35 it is $3.50. Common in healthcare and unionized workplaces.",
         },
         {
           n: "II",
@@ -75,7 +88,7 @@ export default function ShiftDifferentialCalculatorPage() {
         {
           n: "III",
           title: "The blended rate",
-          body: "Total pay over total hours. This is the figure that makes a night-heavy roster comparable with a day job on a higher base rate.",
+          body: "Total pay over total hours. This is the figure that makes a night-heavy schedule comparable with a day job on a higher base rate.",
         },
       ]}
       essay={{
@@ -86,6 +99,7 @@ export default function ShiftDifferentialCalculatorPage() {
         ],
       }}
       faqs={FAQS}
+      sources={SOURCES}
     >
       <ShiftDifferentialCalculator />
     </ToolPage>

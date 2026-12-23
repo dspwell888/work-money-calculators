@@ -18,6 +18,7 @@ import {
   SuffixInput,
   useUrlState,
 } from "@/components/calc-ui";
+import { currentWeekDays } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { formatCurrency, parseNumber } from "@/lib/salary";
 import {
@@ -65,6 +66,11 @@ const INITIAL: State = {
   rows: seedRows(),
 };
 
+function refresh(s: State): State {
+  const days = currentWeekDays(new Date(), 1, s.rows.length);
+  return { ...s, rows: s.rows.map((r, i) => ({ ...r, date: days[i] })) };
+}
+
 function encode(s: State): string {
   const q = new URLSearchParams();
   q.set("rate", s.hourlyRate);
@@ -107,7 +113,7 @@ function decode(search: string): State | null {
 }
 
 export function TimeCardCalculator() {
-  const [state, setState] = useUrlState<State>(INITIAL, decode, encode);
+  const [state, setState] = useUrlState<State>(INITIAL, decode, encode, refresh);
   const patch = (next: Partial<State>) =>
     setState((prev) => ({ ...prev, ...next }));
 

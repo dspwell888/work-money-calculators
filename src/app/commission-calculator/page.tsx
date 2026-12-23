@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/commission-calculator/";
 
 export const metadata: Metadata = {
-  title: "Commission Calculator — Flat Rate, Tiered, and Base Plus Commission",
+  title: "Commission Calculator: Flat & Tiered Rates",
   description:
     "Work out sales commission at a flat rate or across tiered bands, add base pay for total earnings, and see the effective rate your plan actually pays.",
   alternates: { canonical: PATH },
@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "Does this account for tax on commission?",
-    a: "No. Every figure here is gross. Commission is often withheld differently from regular salary, which is why a commission cheque can look smaller than expected, but withholding rules vary by country and situation and this tool deliberately does not guess at them.",
+    a: "No. Every figure here is gross. Commission is often withheld differently from regular salary, which is why a commission check can look smaller than expected, but withholding rules vary by country and situation and this tool deliberately does not guess at them.",
   },
 ];
 

@@ -22,20 +22,20 @@ export default function TermsPage() {
         {
           heading: "Using the site",
           paragraphs: [
-            `${SITE_NAME} is provided free of charge by ${OPERATOR.name}. You may use the calculators for personal or commercial purposes, and you may share links to them, without asking permission.`,
+            `${SITE_NAME} is provided free of charge. You may use the calculators for personal or commercial purposes, and you may share links to them, without asking permission.`,
           ],
         },
         {
           heading: "No advice",
           paragraphs: [
             "Nothing here is financial, tax, legal, or employment advice. The calculators apply the arithmetic you ask them to apply to the figures you supply. Whether a raise is fair, whether overtime is owed, whether a commission plan is enforceable, and what tax applies to any of it are questions this site does not answer and does not try to.",
-            "Before acting on a number produced here — accepting an offer, disputing a payslip, signing a contract — check it against your actual contract and, where money or rights are at stake, take professional advice.",
+            "Before acting on a number produced here — accepting an offer, disputing a pay stub, signing a contract — check it against your actual contract and, where money or rights are at stake, take professional advice.",
           ],
         },
         {
           heading: "Deliberately no tax calculation",
           paragraphs: [
-            "These tools do not calculate tax, withholding, or net pay from any tax table. Rates and thresholds vary by country and jurisdiction and change every year, and a wrong figure would cost you real money. Where a take-home estimate is shown, it applies only a percentage you typed in yourself and is labelled as a scenario estimate.",
+            "These tools do not calculate tax, withholding, or net pay from any tax table. Rates and thresholds vary by country and jurisdiction and change every year, and a wrong figure would cost you real money. Where a take-home estimate is shown, it applies only a percentage you typed in yourself and is labeled as a scenario estimate.",
           ],
         },
         {

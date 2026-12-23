@@ -17,6 +17,7 @@ import {
   PlainInput,
   useUrlState,
 } from "@/components/calc-ui";
+import { currentYearSpan } from "@/lib/dates";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { formatCurrency, parseNumber } from "@/lib/salary";
@@ -51,7 +52,7 @@ interface State {
 const INITIAL: State = {
   mode: "balance",
   startDate: "2026-01-01",
-  asOfDate: "2026-07-01",
+  asOfDate: "2026-12-31",
   ratePerPeriod: "4",
   period: "biweekly",
   unit: "hours",
@@ -61,6 +62,11 @@ const INITIAL: State = {
   cap: "0",
   hourlyRate: "25",
 };
+
+function refresh(s: State): State {
+  const { start, end } = currentYearSpan(new Date());
+  return { ...s, startDate: start, asOfDate: end };
+}
 
 function encode(s: State): string {
   const q = new URLSearchParams();
@@ -103,7 +109,7 @@ function decode(search: string): State | null {
 }
 
 export function PtoCalculator() {
-  const [state, setState] = useUrlState<State>(INITIAL, decode, encode);
+  const [state, setState] = useUrlState<State>(INITIAL, decode, encode, refresh);
 
   const patch = (next: Partial<State>) =>
     setState((prev) => ({ ...prev, ...next }));
@@ -316,7 +322,7 @@ export function PtoCalculator() {
               )}
 
               <p className="mt-auto text-xs leading-relaxed text-muted-foreground">
-                Only completed periods count. A fortnightly accrual credits on
+                Only completed periods count. A biweekly accrual credits on
                 day 14, not part way through — which is why a balance can look
                 lower here than a rough estimate suggests.
               </p>

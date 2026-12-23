@@ -29,6 +29,13 @@ export interface Essay {
   paragraphs: string[];
 }
 
+export interface Source {
+  label: string;
+  href: string;
+  /** What the reader will find there, in one line. */
+  note: string;
+}
+
 export interface ToolPageProps {
   slug: string;
   kicker: string;
@@ -40,6 +47,8 @@ export interface ToolPageProps {
   methods: Method[];
   essay: Essay;
   faqs: Faq[];
+  /** Primary references for the rules or data the page mentions. */
+  sources?: Source[];
   /** Extra editorial sections, rendered between the essay and the FAQ. */
   extra?: React.ReactNode;
   /** The interactive calculator — the only client component on the page. */
@@ -61,6 +70,7 @@ export function ToolPage({
   methods,
   essay,
   faqs,
+  sources,
   extra,
   children,
 }: ToolPageProps) {
@@ -154,10 +164,10 @@ export function ToolPage({
           </ol>
         </nav>
 
-        <header className="rise grid gap-x-10 gap-y-6 pt-6 pb-12 lg:grid-cols-[1fr_auto] lg:items-end">
+        <header className="rise grid gap-x-10 gap-y-4 pt-5 pb-6 sm:gap-y-6 sm:pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <span className="kicker">{kicker}</span>
-            <h1 className="mt-4 font-heading text-[clamp(2.5rem,6.5vw,4.25rem)] leading-[0.92] tracking-tight text-balance">
+            <h1 className="mt-2 font-heading text-[clamp(2.25rem,5vw,3.25rem)] leading-[0.95] sm:mt-3 tracking-tight text-balance">
               {titleLines.map((line, i) => (
                 <span key={line}>
                   {/* The trailing space matters: <br /> contributes no text
@@ -179,7 +189,11 @@ export function ToolPage({
           </p>
         </header>
 
-        <div className="rule-t rule-b mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
+        <div className="rise" style={{ animationDelay: "80ms" }}>
+          {children}
+        </div>
+
+        <div className="rule-t rule-b mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
           <span className="kicker">
             Built and maintained by{" "}
             <Link
@@ -192,10 +206,6 @@ export function ToolPage({
           <span className="kicker">
             Last updated <time dateTime={updated}>{updated}</time>
           </span>
-        </div>
-
-        <div className="rise" style={{ animationDelay: "80ms" }}>
-          {children}
         </div>
 
         <p className="mt-6 max-w-prose text-xs leading-relaxed text-muted-foreground">
@@ -258,6 +268,29 @@ export function ToolPage({
         </section>
 
         {extra}
+
+        {sources && (
+          <section className="mt-20 grid gap-x-12 gap-y-4 lg:grid-cols-[16rem_1fr]">
+            <h2 className="font-heading text-2xl leading-tight tracking-tight">
+              Official sources
+            </h2>
+            <ul className="flex max-w-prose flex-col gap-4 text-[0.9375rem] leading-relaxed">
+              {sources.map((s) => (
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    className="underline underline-offset-4 hover:no-underline"
+                  >
+                    {s.label}
+                  </a>
+                  <span className="block text-sm text-muted-foreground">
+                    {s.note}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Deliberately below the calculator, the methods, and the essay: an
             ad never sits between the reader and their answer. */}

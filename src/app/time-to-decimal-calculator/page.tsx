@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/time-to-decimal-calculator/";
 
 export const metadata: Metadata = {
-  title: "Time to Decimal Calculator — Hours and Minutes to Decimal Hours",
+  title: "Time to Decimal Calculator: Hours & Minutes",
   description:
     "Convert hours and minutes to decimal hours, or decimal back to time. Add a whole timesheet, apply your employer's payroll rounding, and get the total in one place.",
   alternates: { canonical: PATH },
@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "Why does my timesheet total not match my pay?",
-    a: "Usually rounding. Many employers round each entry to the nearest quarter hour or tenth of an hour before paying it, so a string of 7:52 days does not add up the way raw arithmetic suggests. Set the rounding option to match your employer's rule and the total here will match the one on your payslip.",
+    a: "Usually rounding. Many employers round each entry to the nearest quarter hour or tenth of an hour before paying it, so a string of 7:52 days does not add up the way raw arithmetic suggests. Set the rounding option to match your employer's rule and the total here will match the one on your pay stub.",
   },
   {
     q: "What is a tenth of an hour?",

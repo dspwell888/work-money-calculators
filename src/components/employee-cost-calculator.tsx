@@ -247,7 +247,7 @@ export function EmployeeCostCalculator() {
             <Field
               label="Productive hours a year"
               htmlFor="hours"
-              hint="Paid hours less holiday, training, admin"
+              hint="Paid hours less vacation, training, admin"
             >
               <PlainInput
                 id="hours"

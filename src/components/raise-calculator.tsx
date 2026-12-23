@@ -550,7 +550,7 @@ export function RaiseCalculator() {
             This applies whatever single percentage you type. It is not a tax
             calculation: it uses no tax tables, no withholding rules, and no
             rates for any country or state. Read the rate that actually applies
-            to you off your own payslip.
+            to you off your own pay stub.
           </p>
         </div>
       </Panel>
@@ -586,7 +586,7 @@ export function RaiseCalculator() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Single scenario: inputs on the left, the payslip on the right       */
+/* Single scenario: inputs on the left, the pay stub on the right       */
 /* ------------------------------------------------------------------ */
 
 function SingleScenario({

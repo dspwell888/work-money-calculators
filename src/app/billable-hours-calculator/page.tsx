@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/billable-hours-calculator/";
 
 export const metadata: Metadata = {
-  title: "Billable Hours Calculator — With Minimum Increments",
+  title: "Billable Hours Calculator: Round & Invoice",
   description:
     "A free billable hours calculator. Log each task, round every entry up to your minimum increment — 6, 10, 15 or 30 minutes — and get the billable total and the invoice amount.",
   alternates: { canonical: PATH },

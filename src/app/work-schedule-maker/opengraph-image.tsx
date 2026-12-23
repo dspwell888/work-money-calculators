@@ -14,7 +14,7 @@ export default function Image() {
       <OgCard
         kicker="Rostering"
         title="Work Schedule Maker"
-        note="Shift rota with hours, overtime and wage cost per person. Exports to CSV."
+        note="Shift schedule with hours, overtime and wage cost per person. Exports to CSV."
       />
     ),
     size,

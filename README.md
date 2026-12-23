@@ -1,4 +1,4 @@
-# Work & Money Calculators
+# Pay Time Tools
 
 Static English-language calculator site. First page: `/salary-increase-calculator/`.
 
@@ -40,14 +40,13 @@ npx serve out    # preview the real static output (no -s flag: it breaks routing
 
 ## Before publishing
 
-`npm run build` prints a warning while any of these are unset, because without them
-canonical URLs point at localhost and the privacy and contact pages name no operator —
-which fails AdSense review:
+`npm run build` prints a warning while `NEXT_PUBLIC_SITE_URL` is unset, because without it
+canonical URLs point at localhost. The others have public defaults in `src/lib/legal.ts`:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://example.com     # canonical, OG, sitemap, robots
-NEXT_PUBLIC_OPERATOR_NAME="Your Name Ltd"    # named on the legal pages
-NEXT_PUBLIC_CONTACT_EMAIL=hi@example.com     # contact page + privacy requests
+NEXT_PUBLIC_SITE_URL=https://paytimetools.com # canonical, OG, sitemap, robots
+NEXT_PUBLIC_OPERATOR_NAME="Pay Time Tools"   # named on the legal pages
+NEXT_PUBLIC_CONTACT_EMAIL=hello@paytimetools.com # contact page + privacy requests
 NEXT_PUBLIC_JURISDICTION="England and Wales" # governing law in the terms
 ```
 

@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/retro-pay-calculator/";
 
 export const metadata: Metadata = {
-  title: "Retro Pay Calculator — Back Pay After a Late Raise",
+  title: "Retro Pay Calculator: Back Pay on a Raise",
   description:
     "A free retro pay calculator. Work out the back pay owed when a raise is applied late: enter the old and new rate and the hours or pay periods affected.",
   alternates: { canonical: PATH },
@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "How do I work it out on a salary?",
-    a: "Divide both annual figures by your number of pay periods a year, take the difference, and multiply by the periods affected. Going from $60,000 to $63,000 on fortnightly pay is $115.38 a period; five late periods is $576.92. Switch to Salary mode above and it does this for you.",
+    a: "Divide both annual figures by your number of pay periods a year, take the difference, and multiply by the periods affected. Going from $60,000 to $63,000 on biweekly pay is $115.38 a period; five late periods is $576.92. Switch to Salary mode above and it does this for you.",
   },
   {
     q: "Does retro pay include overtime?",
@@ -69,14 +69,14 @@ export default function RetroPayCalculatorPage() {
         {
           n: "II",
           title: "Salaried",
-          body: "Both annual figures divided by pay periods, then multiplied by the periods that went out at the old salary. Count the payslips, not the weeks.",
+          body: "Both annual figures divided by pay periods, then multiplied by the periods that went out at the old salary. Count the pay stubs, not the weeks.",
         },
       ]}
       essay={{
-        heading: "Check the payslip, not the promise",
+        heading: "Check the pay stub, not the promise",
         paragraphs: [
           "Retro pay disputes almost always come down to counting. The employer counts from the date the change was processed; the employee counts from the date it was agreed or the date it was meant to take effect. Those are frequently different, and the gap is exactly the amount in dispute.",
-          "Before raising it, work out the figure yourself and be specific about the period: which payslips went out at the old rate, how many hours or periods that is, and what the difference comes to. A number with its working shown is a far easier conversation than a suspicion that something is missing, and it is often enough to get the correction made without any argument at all.",
+          "Before raising it, work out the figure yourself and be specific about the period: which pay stubs went out at the old rate, how many hours or periods that is, and what the difference comes to. A number with its working shown is a far easier conversation than a suspicion that something is missing, and it is often enough to get the correction made without any argument at all.",
         ],
       }}
       faqs={FAQS}

@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/pro-rata-calculator/";
 
 export const metadata: Metadata = {
-  title: "Pro Rata Calculator — Part-Time and Part-Year Salary",
+  title: "Pro Rata Calculator: Part-Time Salary",
   description:
     "Work out a pro rata salary from a full-time figure. Scale by contracted hours for a part-time role, or by weeks and months served when you join or leave mid-year.",
   alternates: { canonical: PATH },
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "What does pro rata actually mean on a job advert?",
-    a: "It means the salary quoted is the full-time figure, and you will be paid the share of it that matches your hours. A role advertised at £50,000 pro rata for a three-day week pays £30,000, not £50,000. The full-time number is shown because it lets candidates compare roles on the same footing, not because anyone part-time will receive it.",
+    q: "What does pro rata actually mean on a job posting?",
+    a: "It means the salary quoted is the full-time figure, and you will be paid the share of it that matches your hours. A role advertised at $50,000 pro rata for a three-day week pays $30,000, not $50,000. The full-time number is shown because it lets candidates compare roles on the same footing, not because anyone part-time will receive it.",
   },
   {
     q: "How do I calculate pro rata salary from hours?",
@@ -39,8 +39,8 @@ const FAQS = [
     a: "Use whichever unit your contract is written in. Months are the usual choice for salaried roles because pay runs monthly; weeks suit fixed-term contracts; days matter when a role starts or ends mid-month. The three give slightly different answers because months are not all the same length, so matching the contract avoids an argument later.",
   },
   {
-    q: "Does pro rata affect holiday entitlement too?",
-    a: "Normally yes, and by the same fraction — someone working three days a week typically accrues three fifths of the full-time holiday allowance. This calculator handles the salary side only. Check your contract or staff handbook for how leave is calculated where you work, because the rounding rules vary.",
+    q: "Does pro rata affect PTO entitlement too?",
+    a: "Normally yes, and by the same fraction — someone working three days a week typically accrues three fifths of the full-time PTO allowance. This calculator handles the salary side only. Check your contract or staff handbook for how leave is calculated where you work, because the rounding rules vary.",
   },
   {
     q: "Is the hourly rate the same part-time as full-time?",
@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "Does this calculate tax on the pro rata salary?",
-    a: "No. Tax bands, thresholds, and rates differ by country and change every year, and part-year employment interacts with them in ways a generic tool would get wrong. Everything here is gross pay. Use your own payslip or an official calculator for the tax side.",
+    a: "No. Tax bands, thresholds, and rates differ by country and change every year, and part-year employment interacts with them in ways a generic tool would get wrong. Everything here is gross pay. Use your own pay stub or an official calculator for the tax side.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function ProRataCalculatorPage() {
       title={"Pro Rata\nCalculator"}
       lead="Turn a full-time salary into what you will actually be paid. Scale it by contracted hours for a part-time role, or by the time you serve when the job does not run a full year."
       methodsHeading="Two ways a salary gets pro rated"
-      methodsLead="Both answer the same question — what fraction of the full-time figure applies — but they measure the fraction differently, and using the wrong one is how people end up disputing a payslip."
+      methodsLead="Both answer the same question — what fraction of the full-time figure applies — but they measure the fraction differently, and using the wrong one is how people end up disputing a pay stub."
       methods={[
         {
           n: "I",
@@ -74,10 +74,10 @@ export default function ProRataCalculatorPage() {
         },
       ]}
       essay={{
-        heading: "Read the advert carefully",
+        heading: "Read the posting carefully",
         paragraphs: [
-          "The phrase that causes the most trouble is a salary quoted with pro rata tacked on the end and no hours stated anywhere in the advert. That figure is what a full-time person would earn. If the role is four days a week you will receive four fifths of it, and the difference is large enough that it is worth confirming before you accept — on a £50,000 headline that is £10,000 a year.",
-          "The same applies in reverse when you leave. A contract ending in July does not pay the full annual figure, and a bonus or holiday balance is usually pro rated too. Working out the fraction yourself before the final payslip arrives is the cheapest way to catch an error, because the fraction is simple arithmetic and the payroll system that produced it is not.",
+          "The phrase that causes the most trouble is a salary quoted with pro rata tacked on the end and no hours stated anywhere in the posting. That figure is what a full-time person would earn. If the role is four days a week you will receive four fifths of it, and the difference is large enough that it is worth confirming before you accept — on a $50,000 headline that is $10,000 a year.",
+          "The same applies in reverse when you leave. A contract ending in July does not pay the full annual figure, and a bonus or PTO balance is usually pro rated too. Working out the fraction yourself before the final pay stub arrives is the cheapest way to catch an error, because the fraction is simple arithmetic and the payroll system that produced it is not.",
         ],
       }}
       faqs={FAQS}

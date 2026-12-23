@@ -7,9 +7,9 @@
  */
 export const OPERATOR = {
   /** Trading name shown on the legal pages. */
-  name: process.env.NEXT_PUBLIC_OPERATOR_NAME ?? "Work & Money Calculators",
+  name: process.env.NEXT_PUBLIC_OPERATOR_NAME ?? "Pay Time Tools",
   /** Contact address. Required by AdSense review and by most privacy laws. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@paytimetools.com",
   /** Jurisdiction whose law governs the terms. */
   jurisdiction: process.env.NEXT_PUBLIC_JURISDICTION ?? "",
 };
@@ -23,7 +23,7 @@ export const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "";
 export const ADS_ENABLED = ADSENSE_CLIENT !== "";
 
 /** Last substantive edit to the policy text, shown on the legal pages. */
-export const LEGAL_UPDATED = "2026-08-06";
+export const LEGAL_UPDATED = "2026-12-22";
 
 /**
  * Who is answerable for the figures on this site.
@@ -44,7 +44,7 @@ export const AUTHORSHIP = {
    * it into a claim of expertise we cannot back.
    */
   standing:
-    "No financial, tax, or legal qualification is claimed or implied. These are arithmetic tools: every formula they use is stated on the page that uses it, and the working is shown so you can check it against your own contract or payslip.",
+    "No financial, tax, or legal qualification is claimed or implied. These are arithmetic tools: every formula they use is stated on the page that uses it, and the working is shown so you can check it against your own contract or pay stub.",
 } as const;
 
 /** The single-line notice carried by every calculator page. */

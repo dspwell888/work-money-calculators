@@ -14,6 +14,7 @@ import {
   SuffixInput,
   useUrlState,
 } from "@/components/calc-ui";
+import { currentWeekDays } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { formatCurrency, parseNumber } from "@/lib/salary";
 import { formatHours } from "@/lib/timecard";
@@ -59,6 +60,10 @@ const INITIAL: State = {
     { name: "Cara", rate: "25", days: "--NNN--".split("") },
   ],
 };
+
+function refresh(s: State): State {
+  return { ...s, startDate: currentWeekDays(new Date(), 0, 1)[0] };
+}
 
 function encode(s: State): string {
   const q = new URLSearchParams();
@@ -119,7 +124,7 @@ function decode(search: string): State | null {
 }
 
 export function WorkScheduleMaker() {
-  const [state, setState] = useUrlState<State>(INITIAL, decode, encode);
+  const [state, setState] = useUrlState<State>(INITIAL, decode, encode, refresh);
   const patch = (next: Partial<State>) =>
     setState((prev) => ({ ...prev, ...next }));
 
@@ -261,7 +266,7 @@ export function WorkScheduleMaker() {
     <div className="flex flex-col gap-12">
       {/* ---- 01 setup ---- */}
       <Panel>
-        <PanelHead index="01" title="The roster period" />
+        <PanelHead index="01" title="The schedule period" />
         <div className="grid gap-x-10 gap-y-6 px-5 py-6 sm:grid-cols-4 sm:px-7">
           <Field
             label="Starts"
@@ -424,7 +429,7 @@ export function WorkScheduleMaker() {
         <div className="rule-b flex items-baseline justify-between gap-4 pb-3">
           <h2 className="font-heading text-xl">
             <span className="kicker mr-3 align-middle">03</span>
-            The rota
+            The schedule
           </h2>
           {state.staff.length < MAX_STAFF && (
             <Button variant="outline" size="sm" onClick={addStaff}>
@@ -598,14 +603,14 @@ export function WorkScheduleMaker() {
             <span className="kicker">How the week is counted</span>
             <p className="text-xs leading-relaxed text-muted-foreground">
               Overtime is worked out per seven days from the start date, not per
-              rota. On a fortnight, a heavy week followed by a light one still
+              schedule. On a two-week schedule, a heavy week followed by a light one still
               earns overtime — set the start date to your workweek start and it
-              matches the payslip.
+              matches the pay stub.
             </p>
             <p className="mt-auto text-xs leading-relaxed text-muted-foreground">
               A shift ending at or before it starts crosses midnight and is
               marked with a moon. Nothing is stored anywhere — use the share
-              link or the CSV to keep a rota.
+              link or the CSV to keep a schedule.
             </p>
           </div>
 
@@ -621,7 +626,7 @@ export function WorkScheduleMaker() {
                   label: "Wage cost",
                   value: formatCurrency(result.totalCost, true),
                 },
-                { label: "People rostered", value: String(result.staffed) },
+                { label: "People scheduled", value: String(result.staffed) },
               ].map((s) => (
                 <div key={s.label} className="bg-card px-5 py-5 sm:px-7">
                   <span className="kicker">{s.label}</span>
@@ -702,7 +707,7 @@ function buildSummary(
 ): string {
   const lines: string[] = [];
   lines.push(
-    `Rota ${dates[0]} to ${dates[dates.length - 1]} · overtime after ${state.overtimeThreshold} h a week at ${state.overtimeMultiplier}x`,
+    `Schedule ${dates[0]} to ${dates[dates.length - 1]} · overtime after ${state.overtimeThreshold} h a week at ${state.overtimeMultiplier}x`,
   );
   lines.push("");
   state.templates.forEach((t) => {

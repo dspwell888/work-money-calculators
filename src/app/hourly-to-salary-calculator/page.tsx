@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/hourly-to-salary-calculator/";
 
 export const metadata: Metadata = {
-  title: "Hourly to Salary Calculator — Yearly, Monthly and Weekly Pay",
+  title: "Hourly to Salary Calculator: Annual Pay",
   description:
     "Convert an hourly rate into weekly, biweekly, monthly and yearly salary, or work backwards from a salary to the hourly rate it implies. Overtime and unpaid days included.",
   alternates: { canonical: PATH },
@@ -36,11 +36,11 @@ const FAQS = [
   },
   {
     q: "How many working hours are in a year?",
-    a: "2,080 on the standard assumption of 40 hours for 52 weeks. That figure counts paid holiday as worked, which is normal for salaried roles. If you take unpaid time, subtract it: two unpaid weeks brings the total to 2,000 hours, and the calculator handles this through the unpaid days field.",
+    a: "2,080 on the standard assumption of 40 hours for 52 weeks. That figure counts paid vacation as worked, which is normal for salaried roles. If you take unpaid time, subtract it: two unpaid weeks brings the total to 2,000 hours, and the calculator handles this through the unpaid days field.",
   },
   {
     q: "Should I use 52 weeks or fewer?",
-    a: "Use 52 if your holiday is paid, because you are paid across the whole year. Reduce it only for genuinely unpaid weeks — common for contractors, term-time roles, and seasonal work. Getting this wrong is the single biggest source of error when people compare a contract rate against a salaried offer.",
+    a: "Use 52 if your vacation is paid, because you are paid across the whole year. Reduce it only for genuinely unpaid weeks — common for contractors, school-year roles, and seasonal work. Getting this wrong is the single biggest source of error when people compare a contract rate against a salaried offer.",
   },
   {
     q: "Does overtime count towards my annual salary?",
@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "Is this a net salary calculator?",
-    a: "No, and deliberately not. Every figure here is gross pay. Tax rates, thresholds, and social contributions vary by country, state, and personal circumstances, and change every year — a tool that guessed at them would eventually be wrong in a way that costs you money. The optional field lets you apply your own effective deduction rate, read off your own payslip, for a rough scenario estimate.",
+    a: "No, and deliberately not. Every figure here is gross pay. Tax rates, thresholds, and social contributions vary by country, state, and personal circumstances, and change every year — a tool that guessed at them would eventually be wrong in a way that costs you money. The optional field lets you apply your own effective deduction rate, read off your own pay stub, for a rough scenario estimate.",
   },
 ];
 

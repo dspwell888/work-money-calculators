@@ -471,6 +471,11 @@ export function useUrlState<T>(
   initial: T,
   decode: (search: string) => T | null,
   encode: (state: T) => string,
+  /**
+   * Adjusts the defaults once in the browser, when no link state is present.
+   * For dates: the static HTML has to render a fixed day to hydrate cleanly.
+   */
+  refresh?: (initial: T) => T,
 ): [T, React.Dispatch<React.SetStateAction<T>>] {
   const [state, setState] = React.useState<T>(initial);
   const [hydrated, setHydrated] = React.useState(false);
@@ -480,6 +485,7 @@ export function useUrlState<T>(
     const encoded = window.location.hash.slice(1) || window.location.search;
     const fromUrl = decode(encoded);
     if (fromUrl) setState(fromUrl);
+    else if (refresh) setState(refresh(initial));
     setHydrated(true);
     /* eslint-enable react-hooks/set-state-in-effect */
     // decode is defined at module scope in every caller; re-running on a new

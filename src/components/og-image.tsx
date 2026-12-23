@@ -71,7 +71,7 @@ export function OgCard({
         }}
       >
         <div style={{ fontSize: 30, color: MUTED, maxWidth: 720 }}>{note}</div>
-        <div style={{ fontSize: 30, color: GAIN }}>Work &amp; Money</div>
+        <div style={{ fontSize: 30, color: GAIN }}>Pay Time Tools</div>
       </div>
     </div>
   );

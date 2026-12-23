@@ -1,22 +1,21 @@
 /**
  * Site-wide constants and the tool map from the build brief.
  *
- * The domain is not decided yet. Set NEXT_PUBLIC_SITE_URL at build time and
- * every canonical / OG / JSON-LD URL follows; until then everything stays
- * relative and nothing hardcodes a wrong domain.
+ * Set NEXT_PUBLIC_SITE_URL to https://paytimetools.com for production builds;
+ * every canonical / OG / JSON-LD URL follows it.
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "Work & Money Calculators";
+export const SITE_NAME = "Pay Time Tools";
 
 /**
  * When each tool's formulas or copy last changed substantively. Maintained by
  * hand rather than taken from the build clock: a CSS tweak should not claim
  * that twenty calculators were reviewed that day.
  */
-export const SITE_UPDATED = "2026-08-10";
+export const SITE_UPDATED = "2026-12-22";
 
 export interface Tool {
   slug: string;
@@ -70,6 +69,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "billable-hours-calculator",
+    updated: "2026-09-06",
     title: "Billable Hours Calculator",
     blurb:
       "Log tasks, round each one up to your minimum increment, and get the billable total and invoice amount.",
@@ -94,6 +94,7 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "real-estate-commission-calculator",
+    updated: "2026-09-06",
     title: "Real Estate Commission Calculator",
     blurb:
       "Total commission on a sale, split between both sides and then between each agent and their brokerage.",
@@ -118,12 +119,14 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "hours-and-minutes-calculator",
+    updated: "2026-09-06",
     title: "Hours and Minutes Calculator",
     blurb:
       "Add and subtract times in h:mm, or measure the gap between two clock times including overnight.",
   },
   {
     slug: "salary-percentile-calculator",
+    updated: "2026-09-06",
     title: "Salary Percentile Calculator",
     blurb:
       "Place a salary against survey breakpoints or a list you supply, with the compa-ratio. No market data assumed.",
@@ -144,7 +147,7 @@ export const TOOLS: Tool[] = [
     slug: "work-schedule-maker",
     title: "Work Schedule Maker",
     blurb:
-      "Build a one or two week shift rota with hours, overtime, and wage cost per person, and export it to CSV.",
+      "Build a one or two week shift schedule with hours, overtime, and wage cost per person, and export it to CSV.",
   },
   {
     slug: "hourly-to-salary-calculator",

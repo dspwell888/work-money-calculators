@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/salary-percentile-calculator/";
 
 export const metadata: Metadata = {
-  title: "Salary Percentile Calculator — Place a Salary in Your Own Data",
+  title: "Salary Percentile Calculator & Compa-Ratio",
   description:
     "A free salary percentile calculator. Place a salary against published survey breakpoints or a list of real salaries, and get the percentile and compa-ratio. No market data is assumed.",
   alternates: { canonical: PATH },

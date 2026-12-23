@@ -244,14 +244,14 @@ export function ShiftDifferentialCalculator() {
           <div className="rule-b flex flex-col gap-3 px-5 py-6 sm:px-7 lg:border-r lg:border-b-0 lg:border-r-[var(--rule)]">
             <span className="kicker">About differentials</span>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              A shift differential is a premium for working an unsociable
+              A shift differential is a premium for working a less desirable
               shift — nights, evenings, weekends. It is normally quoted either
               as a percentage of your base rate or as a flat amount per hour,
               and which one you are on changes the answer a lot at higher base
               rates.
             </p>
             <p className="mt-auto text-xs leading-relaxed text-muted-foreground">
-              The blended rate is what the whole roster averages per hour. It is
+              The blended rate is what the whole schedule averages per hour. It is
               the figure to compare against a job with a higher base rate and no
               differential.
             </p>

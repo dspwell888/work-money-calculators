@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/nanny-pay-calculator/";
 
 export const metadata: Metadata = {
-  title: "Nanny Pay Calculator — Hourly, Overtime and Extra Children",
+  title: "Nanny Pay Calculator: Hourly & Overtime",
   description:
     "A free nanny pay calculator and babysitter pay calculator. Work out what is owed from the hourly rate, hours worked, overtime, a per-child uplift, and any extras. Gross figures only.",
   alternates: { canonical: PATH },
@@ -52,6 +52,14 @@ const FAQS = [
   },
 ];
 
+const SOURCES = [
+  {
+    label: "U.S. Department of Labor: Fact Sheet #79B, Live-in Domestic Service Workers",
+    href: "https://www.dol.gov/agencies/whd/fact-sheets/79b-flsa-live-in-domestic-workers",
+    note: "When a live-in worker is, and is not, owed federal overtime.",
+  },
+];
+
 export default function NannyPayCalculatorPage() {
   return (
     <ToolPage
@@ -81,11 +89,12 @@ export default function NannyPayCalculatorPage() {
       essay={{
         heading: "Agree the edge cases, not just the rate",
         paragraphs: [
-          "Almost every dispute in domestic childcare is about a case nobody discussed: the evening that ran two hours late, the friend's child who stayed for dinner, the bank holiday. The hourly rate is the easy part and it is usually settled in the first conversation. The edge cases are what get settled awkwardly, months later, over a figure neither side can reconstruct.",
+          "Almost every dispute in domestic childcare is about a case nobody discussed: the evening that ran two hours late, the friend's child who stayed for dinner, the public holiday. The hourly rate is the easy part and it is usually settled in the first conversation. The edge cases are what get settled awkwardly, months later, over a figure neither side can reconstruct.",
           "The practical use of a calculator like this is not the arithmetic — it is having one screen both people can look at, with the late hours and the second child broken out as their own lines. Send the summary after the session and the arrangement stays explicit, which is worth considerably more than the couple of minutes it takes.",
         ],
       }}
       faqs={FAQS}
+      sources={SOURCES}
     >
       <NannyPayCalculator />
     </ToolPage>

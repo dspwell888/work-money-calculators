@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/wage-inflation-calculator/";
 
 export const metadata: Metadata = {
-  title: "Wage Inflation Calculator — Has Your Pay Kept Up?",
+  title: "Wage Inflation Calculator: Real Pay Change",
   description:
     "A free wage inflation calculator. Compare a salary then and now against the inflation rate you supply, and see the real change, the break-even salary, and real growth per year.",
   alternates: { canonical: PATH },
@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: "What is the difference between nominal and real pay?",
-    a: "Nominal is the number on the payslip. Real is what it buys. A 16% rise over five years while prices rose 16% leaves you exactly where you started in real terms, even though the salary is visibly larger. Real figures here are expressed in starting-year money so the two are directly comparable.",
+    a: "Nominal is the number on the pay stub. Real is what it buys. A 16% rise over five years while prices rose 16% leaves you exactly where you started in real terms, even though the salary is visibly larger. Real figures here are expressed in starting-year money so the two are directly comparable.",
   },
   {
     q: "Why does the calculator not know the inflation rate?",
@@ -49,6 +49,14 @@ const FAQS = [
   {
     q: "Does this account for tax?",
     a: "No. Both figures are gross and the comparison is between two gross salaries. Tax bands often shift with inflation too, but not always at the same rate, and this site does not calculate tax of any kind.",
+  },
+];
+
+const SOURCES = [
+  {
+    label: "U.S. Bureau of Labor Statistics: CPI Inflation Calculator",
+    href: "https://www.bls.gov/data/inflation_calculator.htm",
+    note: "Look up the price change between two dates, then enter the inflation rate above.",
   },
 ];
 
@@ -86,6 +94,7 @@ export default function WageInflationCalculatorPage() {
         ],
       }}
       faqs={FAQS}
+      sources={SOURCES}
     >
       <WageInflationCalculator />
     </ToolPage>

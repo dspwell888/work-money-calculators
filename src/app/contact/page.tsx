@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { ProsePage } from "@/components/prose-page";
 import { OPERATOR } from "@/lib/legal";
-import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -39,7 +38,7 @@ export default function ContactPage() {
             </p>
           )}
           <p className="text-muted-foreground">
-            {SITE_NAME} is operated by {OPERATOR.name}. There is no contact form
+            This site is operated by {OPERATOR.name}. There is no contact form
             because there is no database behind this site — email is the whole
             system.
           </p>

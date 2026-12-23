@@ -4,7 +4,7 @@
  * with no type and social crawlers reject it. Rename to .png and rewrite the
  * references in the emitted HTML.
  */
-import { readdir, rename, readFile, writeFile } from "node:fs/promises";
+import { copyFile, readdir, rename, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const OUT = "out";
@@ -32,10 +32,17 @@ if (images.length === 0) {
   console.warn("fix-og: no opengraph-image files found — did the route change?");
 }
 
+// Same problem for the icon route. The copy serves clients that ask for
+// /favicon.ico without reading the HTML.
+await rename(join(OUT, "icon"), join(OUT, "icon.png"));
+await copyFile(join(OUT, "icon.png"), join(OUT, "favicon.ico"));
+
 let patched = 0;
 for (const f of files.filter((f) => f.endsWith(".html") || f.endsWith(".txt"))) {
   const before = await readFile(f, "utf8");
-  const after = before.replaceAll(/opengraph-image(?!\.png)/g, "opengraph-image.png");
+  const after = before
+    .replaceAll(/opengraph-image(?!\.png)/g, "opengraph-image.png")
+    .replaceAll("/icon?", "/icon.png?");
   if (after !== before) {
     await writeFile(f, after);
     patched++;
@@ -43,12 +50,9 @@ for (const f of files.filter((f) => f.endsWith(".html") || f.endsWith(".txt"))) 
 }
 console.log(`fix-og: ${images.length} image(s) renamed, ${patched} file(s) patched`);
 
-// Warn loudly when the operator identity is still unset: a privacy policy that
-// names nobody, and a contact page with no address, will fail AdSense review.
+// Without the site URL every canonical points at localhost.
 const missing = [
   ["NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBLIC_SITE_URL],
-  ["NEXT_PUBLIC_CONTACT_EMAIL", process.env.NEXT_PUBLIC_CONTACT_EMAIL],
-  ["NEXT_PUBLIC_OPERATOR_NAME", process.env.NEXT_PUBLIC_OPERATOR_NAME],
 ]
   .filter(([, v]) => !v)
   .map(([k]) => k);
@@ -56,7 +60,6 @@ const missing = [
 if (missing.length) {
   console.warn(
     `\n  ⚠ not ready to publish — unset: ${missing.join(", ")}\n` +
-      "    Canonical URLs fall back to localhost, and the privacy/contact\n" +
-      "    pages name no operator. Set these before deploying.\n",
+      "    Canonical URLs fall back to localhost. Set it before deploying.\n",
   );
 }

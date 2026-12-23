@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** Ink-on-paper "W&M" mark, matching the site's palette. */
+/** Ink-on-paper "PT" mark, matching the site's palette. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -22,7 +22,7 @@ export default function Icon() {
           letterSpacing: -1,
         }}
       >
-        W&amp;M
+        PT
       </div>
     ),
     size,

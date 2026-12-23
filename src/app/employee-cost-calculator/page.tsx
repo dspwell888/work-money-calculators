@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/employee-cost-calculator/";
 
 export const metadata: Metadata = {
-  title: "Employee Cost Calculator — The True Cost of an Employee",
+  title: "Employee Cost Calculator: True Cost",
   description:
     "A free employee cost calculator. Add employer charges and benefits to a base salary to see the true cost of an employee, the multiple of salary, and the cost per productive hour.",
   alternates: { canonical: PATH },
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "What is cost per productive hour for?",
-    a: "It is the number to use when pricing work or deciding whether to hire versus contract. Take paid hours and subtract holiday, training, and admin to get productive hours — often nearer 1,700 or 1,800 than 2,080. Dividing the true cost by that figure gives what an hour of actual output costs you.",
+    a: "It is the number to use when pricing work or deciding whether to hire versus contract. Take paid hours and subtract vacation, training, and admin to get productive hours — often nearer 1,700 or 1,800 than 2,080. Dividing the true cost by that figure gives what an hour of actual output costs you.",
   },
   {
     q: "How does this compare to a contractor's rate?",

@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/hours-and-minutes-calculator/";
 
 export const metadata: Metadata = {
-  title: "Hours and Minutes Calculator — Add and Subtract Times",
+  title: "Hours and Minutes Calculator: Add Time",
   description:
     "A free hours and minutes calculator. Add and subtract times in h:mm, or work out the time between two clocks including overnight, with the running total and the decimal equivalent shown.",
   alternates: { canonical: PATH },

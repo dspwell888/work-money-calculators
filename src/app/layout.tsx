@@ -88,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 href="/"
                 className="font-heading text-lg leading-none transition-opacity hover:opacity-70"
               >
-                Work<span className="text-muted-foreground"> &amp; </span>Money
+                Pay Time Tools
               </Link>
               <span className="kicker hidden sm:block">Calculators</span>
             </div>

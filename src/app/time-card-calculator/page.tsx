@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/time-card-calculator/";
 
 export const metadata: Metadata = {
-  title: "Time Card Calculator — Weekly and Biweekly, With Lunch Breaks",
+  title: "Time Card Calculator with Lunch Breaks",
   description:
     "A free time card calculator with lunch breaks. Enter clock in and clock out for each day, deduct unpaid breaks, handle night shifts that cross midnight, and get weekly and biweekly totals with overtime.",
   alternates: { canonical: PATH },
@@ -52,6 +52,14 @@ const FAQS = [
   },
 ];
 
+const SOURCES = [
+  {
+    label: "29 CFR 785.18: Rest periods",
+    href: "https://www.law.cornell.edu/cfr/text/29/785.18",
+    note: "Short breaks of about 5 to 20 minutes count as hours worked under federal rules.",
+  },
+];
+
 export default function TimeCardCalculatorPage() {
   return (
     <ToolPage
@@ -86,6 +94,7 @@ export default function TimeCardCalculatorPage() {
         ],
       }}
       faqs={FAQS}
+      sources={SOURCES}
     >
       <TimeCardCalculator />
     </ToolPage>

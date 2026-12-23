@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/pto-calculator/";
 
 export const metadata: Metadata = {
-  title: "PTO Calculator — Accrual, Balance and Payout",
+  title: "PTO Calculator: Accrual, Balance & Payout",
   description:
     "A free PTO calculator. Work out how much paid time off you have accrued, what your vacation balance will be on a future date, and what the remaining hours are worth if they are paid out.",
   alternates: { canonical: PATH },
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How does PTO accrual work?",
-    a: "Most employers credit a fixed amount of paid time off each pay period rather than handing you a year's worth on day one. Four hours every fortnight is a common rule, which comes to 104 hours — thirteen days — over a full year. This PTO accrual calculator counts the completed periods between your start date and the date you ask about, then multiplies by the rate.",
+    a: "Most employers credit a fixed amount of paid time off each pay period rather than handing you a year's worth on day one. Four hours every two weeks is a common rule, which comes to 104 hours — thirteen days — over a full year. This PTO accrual calculator counts the completed periods between your start date and the date you ask about, then multiplies by the rate.",
   },
   {
     q: "Why is my balance lower than I expected?",
-    a: "Almost always because only completed periods count. If you accrue fortnightly and you are eleven days into a fortnight, that period has not credited yet — the hours appear on day fourteen, not gradually. A rough mental estimate spreads the accrual evenly and so runs ahead of the real balance for most of every period.",
+    a: "Almost always because only completed periods count. If you accrue biweekly and you are eleven days into a two-week period, that period has not credited yet — the hours appear on day fourteen, not gradually. A rough mental estimate spreads the accrual evenly and so runs ahead of the real balance for most of every period.",
   },
   {
     q: "How much PTO will I have by a specific date?",
-    a: "Set the balance date to whatever day you are planning around — the start of a holiday, the end of the year, your last day — and the calculator projects forward from your accrual rule. This is the useful version of the question, because the number that matters is what you will have when you want to take the time, not what you have today.",
+    a: "Set the balance date to whatever day you are planning around — the start of a vacation, the end of the year, your last day — and the calculator projects forward from your accrual rule. This is the useful version of the question, because the number that matters is what you will have when you want to take the time, not what you have today.",
   },
   {
     q: "What does an annual cap do to my balance?",
@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "What is the difference between PTO and vacation time?",
-    a: "PTO usually means a single pot covering holiday, sick days, and personal time, while a vacation time calculator implies holiday is tracked separately from sick leave. The arithmetic is identical either way: a rate, a number of periods, and whatever you have already taken. Use this for either, or run it twice if your employer keeps separate balances.",
+    a: "PTO usually means a single pot covering vacation, sick days, and personal time, while a vacation time calculator implies vacation is tracked separately from sick leave. The arithmetic is identical either way: a rate, a number of periods, and whatever you have already taken. Use this for either, or run it twice if your employer keeps separate balances.",
   },
   {
     q: "What is carryover?",
@@ -52,7 +52,15 @@ const FAQS = [
   },
   {
     q: "Does this work out tax on a payout?",
-    a: "No. The payout figure is gross. How a lump-sum payout is treated varies by country and situation, and this site does not calculate tax of any kind. Apply the effective rate from your own payslip if you want a rough net figure.",
+    a: "No. The payout figure is gross. How a lump-sum payout is treated varies by country and situation, and this site does not calculate tax of any kind. Apply the effective rate from your own pay stub if you want a rough net figure.",
+  },
+];
+
+const SOURCES = [
+  {
+    label: "U.S. Department of Labor: Vacation Leave",
+    href: "https://www.dol.gov/general/topic/workhours/vacation_leave",
+    note: "Federal law does not require paid vacation; it is a matter of agreement.",
   },
 ];
 
@@ -90,6 +98,7 @@ export default function PtoCalculatorPage() {
         ],
       }}
       faqs={FAQS}
+      sources={SOURCES}
     >
       <PtoCalculator />
     </ToolPage>

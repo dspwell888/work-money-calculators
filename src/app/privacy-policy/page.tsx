@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ProsePage } from "@/components/prose-page";
 import { ADS_ENABLED, LEGAL_UPDATED, OPERATOR, PLAUSIBLE_DOMAIN } from "@/lib/legal";
-import { SITE_NAME } from "@/lib/site";
+
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Who runs this site",
           paragraphs: [
-            `${SITE_NAME} is operated by ${OPERATOR.name}. Questions about this policy, or requests about your data, go to ${contact}.`,
+            `This site is operated by ${OPERATOR.name}. Questions about this policy, or requests about your data, go to ${contact}.`,
           ],
         },
         {
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
               ? "This site itself sets no cookies. Google, as a third-party advertising vendor, uses cookies to serve ads. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this and other sites."
               : "This site sets no cookies at all, and no advertising is currently served.",
             ADS_ENABLED
-              ? "You can opt out of personalised advertising at google.com/settings/ads, and out of third-party vendor cookies at aboutads.info. In regions requiring consent, ads are only loaded after you accept, and you can change that choice at any time using the cookie banner."
+              ? "You can opt out of personalized advertising at google.com/settings/ads, and out of third-party vendor cookies at aboutads.info. In regions requiring consent, ads are only loaded after you accept, and you can change that choice at any time using the cookie banner."
               : "If advertising is introduced later, this policy will be updated before any ad code is loaded, and consent will be requested where it is required.",
           ],
         },

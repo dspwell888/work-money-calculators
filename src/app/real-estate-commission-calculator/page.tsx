@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/real-estate-commission-calculator/";
 
 export const metadata: Metadata = {
-  title: "Real Estate Commission Calculator — With Agent and Brokerage Splits",
+  title: "Real Estate Commission Calculator & Splits",
   description:
     "A free real estate commission calculator. Work out the total commission on a sale, split it between the listing and buying sides, then split each side between agent and brokerage.",
   alternates: { canonical: PATH },

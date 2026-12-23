@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 const PATH = "/freelance-rate-calculator/";
 
 export const metadata: Metadata = {
-  title: "Freelance Rate Calculator — Day Rate and Hourly Rate",
+  title: "Freelance Rate Calculator: Hourly & Day",
   description:
     "A free freelance rate calculator and contractor calculator. Work back from the income you want, your business costs and your realistic billable days to the day rate and hourly rate you need to charge.",
   alternates: { canonical: PATH },
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Why is a contractor rate higher than the equivalent salary?",
-    a: "Because it has to cover things an employer would otherwise pay for: holiday, sick days, pension, equipment, insurance, and the gaps between contracts. A contractor calculator that simply converts a salary to an hourly rate ignores all of that, which is how people end up taking a large effective pay cut while thinking they got a raise.",
+    a: "Because it has to cover things an employer would otherwise pay for: vacation, sick days, retirement contributions, equipment, insurance, and the gaps between contracts. A contractor calculator that simply converts a salary to an hourly rate ignores all of that, which is how people end up taking a large effective pay cut while thinking they got a raise.",
   },
   {
     q: "Should I charge by the hour or by the day?",

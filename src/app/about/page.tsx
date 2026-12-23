@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/about/`,
     siteName: SITE_NAME,
     type: "website",
+    images: [`${SITE_URL}/opengraph-image`],
   },
 };
 
@@ -57,7 +58,7 @@ export default function AboutPage() {
           {
             heading: "Who runs it",
             paragraphs: [
-              `${SITE_NAME} is built and maintained by ${AUTHORSHIP.name}. ${AUTHORSHIP.role}.`,
+              `This site is built and maintained by ${AUTHORSHIP.name}.`,
               AUTHORSHIP.standing,
               contact
                 ? `Corrections and questions go to ${contact}, and they are read. A reproducible arithmetic error is the single most useful thing anyone can send.`
@@ -67,36 +68,36 @@ export default function AboutPage() {
           {
             heading: "Why it exists",
             paragraphs: [
-              "Most pay questions are simple arithmetic wearing a disguise, and most of the tools that answer them are worse than they need to be: one input box, an answer with no working shown, and three adverts between you and the number.",
-              "These try to be the opposite. They show the working, handle the cases real payslips actually contain — night shifts crossing midnight, accrual caps, tiered commission, weekly overtime on a fortnightly card — and load fast enough that you get your answer before you have finished reading the page. Every one runs entirely in your browser: no account, no database, and nothing you type leaves your device.",
+              "Most pay questions are simple arithmetic wearing a disguise, and most of the tools that answer them are worse than they need to be: one input box, an answer with no working shown, and three ads between you and the number.",
+              "These try to be the opposite. They show the working, handle the cases real pay stubs actually contain — night shifts crossing midnight, accrual caps, tiered commission, weekly overtime on a biweekly card — and load fast enough that you get your answer before you have finished reading the page. Every one runs entirely in your browser: no account, no database, and nothing you type leaves your device.",
             ],
           },
           {
             heading: "What the formulas are",
             paragraphs: [
               "Each page states the formula it uses in plain words, next to the result it produces, because a number you cannot check is a number you should not act on. Pay periods are always converted through an annual figure before anything is compared, so an hourly increase and a salary increase can be put side by side honestly.",
-              "Where a convention could reasonably go either way, the choice is written down rather than buried. Overtime is calculated per week, never averaged across a fortnightly card. Billable time rounds up per entry, the way it is actually billed. A raise against inflation uses the exact form rather than subtracting one percentage from the other. The full list of these decisions, with the reasoning, lives in the project's CONVENTIONS document.",
+              "Where a convention could reasonably go either way, the choice is written down rather than buried. Overtime is calculated per week, never averaged across a biweekly card. Billable time rounds up per entry, the way it is actually billed. A raise against inflation uses the exact form rather than subtracting one percentage from the other.",
             ],
           },
           {
             heading: "How they are checked",
             paragraphs: [
-              "The arithmetic in each calculator lives in a plain TypeScript module with no interface attached, and every module has a test suite covering the worked examples printed on its page, the awkward edge cases, and the conversions that must round-trip — a time converted to decimal and back has to return the original time. Those tests run on every change; there are currently more than two hundred of them.",
-              "That is not a claim of authority, it is a claim about process. The tests exist because a shipped bug turned 7:20 into 7.33 into 7:19, and because a percentile calculator that extrapolates past the end of its data would mislead people about their own pay. Both are now impossible to reintroduce without a test failing.",
+              "The arithmetic behind every calculator is covered by automated tests: ordinary cases, awkward edge cases, and conversions that must work both ways — a time converted to decimal and back has to return the original time. There are more than two hundred of these checks, and they are run before an update is published.",
+              "That is a claim about process, not authority. If you find a figure that does not add up, send the share link and it will be checked against the formula on the page.",
             ],
           },
           {
             heading: "Why there is no tax calculation",
             paragraphs: [
-              "This is the most common question, and the answer is deliberate. Tax rates, thresholds, and contribution rules differ by country, by state or region, and by personal circumstance, and they change every year. A calculator that guessed at them would produce a confident, wrong number that someone might use to accept a job offer or dispute a payslip.",
-              "So these tools work in gross pay. Where a take-home figure appears, it applies only a percentage you supply yourself — read off your own payslip — and says plainly that it is a scenario estimate rather than a tax calculation. The same rule covers inflation rates, salary survey data, mileage rates, and prevailing wage determinations: all of them are inputs you control, none of them are baked in. That restriction rules out some of the most-searched calculators on the internet. It is worth it.",
+              "This is the most common question, and the answer is deliberate. Tax rates, thresholds, and contribution rules differ by country, by state or region, and by personal circumstance, and they change every year. A calculator that guessed at them would produce a confident, wrong number that someone might use to accept a job offer or dispute a pay stub.",
+              "So these tools work in gross pay. Where a take-home figure appears, it applies only a percentage you supply yourself — read off your own pay stub — and says plainly that it is a scenario estimate rather than a tax calculation. The same rule covers inflation rates, salary survey data, mileage rates, and prevailing wage determinations: all of them are inputs you control, none of them are baked in. That restriction rules out some of the most-searched calculators on the internet. It is worth it.",
             ],
           },
           {
             heading: "What this is not",
             paragraphs: [
               TOOL_DISCLAIMER,
-              "Nothing here decides whether you are entitled to overtime, whether a commission plan is enforceable, or whether a raise is fair. Those are questions about your contract and your jurisdiction. Before acting on a figure produced here — accepting an offer, disputing a payslip, signing a contract — check it against your actual contract and, where money or rights are at stake, take professional advice.",
+              "Nothing here decides whether you are entitled to overtime, whether a commission plan is enforceable, or whether a raise is fair. Those are questions about your contract and your jurisdiction. Before acting on a figure produced here — accepting an offer, disputing a pay stub, signing a contract — check it against your actual contract and, where money or rights are at stake, take professional advice.",
             ],
           },
           {

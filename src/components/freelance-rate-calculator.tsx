@@ -185,7 +185,7 @@ export function FreelanceRateCalculator() {
             <Field
               label="Working days a year"
               htmlFor="days"
-              hint="After holiday and public holidays"
+              hint="After vacation and public holidays"
             >
               <PlainInput
                 id="days"
