@@ -1,37 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 import { AdsProvider } from "@/components/ads";
 import { PLAUSIBLE_DOMAIN } from "@/lib/legal";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
+// Font files live in the repo: fetching them from Google at build time made
+// deploys fail at random.
+
 // Display face for headings and hero figures — high contrast, editorial.
-const display = Instrument_Serif({
+const display = localFont({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: "400",
+  src: [
+    { path: "../fonts/instrument-serif-400.woff2", weight: "400", style: "normal" },
+  ],
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
 // UI and body. Plex has genuine character and excellent tabular figures.
-const plexSans = IBM_Plex_Sans({
+const plexSans = localFont({
   variable: "--font-plex-sans",
-  subsets: ["latin"],
-  // 600 is unused; loading it only costs a preload nobody consumes.
-  weight: ["400", "500"],
+  // One variable file; the design only uses 400 and 500.
+  src: "../fonts/plex-sans-variable.woff2",
+  weight: "400 500",
   display: "swap",
 });
 
 // Reserved for money in columns. Not preloaded: the prose pages never use it,
 // and preloading it there earns a "preloaded but not used" penalty. The metric
 // fallback keeps the swap from shifting layout on the calculator pages.
-const plexMono = IBM_Plex_Mono({
+const plexMono = localFont({
   variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  src: [
+    { path: "../fonts/plex-mono-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/plex-mono-500.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   preload: false,
 });
