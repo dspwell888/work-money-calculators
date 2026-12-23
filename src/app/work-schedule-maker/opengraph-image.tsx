@@ -12,7 +12,7 @@ export default function Image() {
   return new ImageResponse(
     (
       <OgCard
-        kicker="Rostering"
+        kicker="Scheduling"
         title="Work Schedule Maker"
         note="Shift schedule with hours, overtime and wage cost per person. Exports to CSV."
       />

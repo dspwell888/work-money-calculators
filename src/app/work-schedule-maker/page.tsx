@@ -60,7 +60,7 @@ export default function WorkScheduleMakerPage() {
   return (
     <ToolPage
       slug="work-schedule-maker"
-      kicker="Rostering · Free tool"
+      kicker="Scheduling · Free tool"
       title={"Work Schedule\nMaker"}
       lead="Build a one or two week schedule from your own shift library. Hours, overtime, and wage cost update per person as you assign, and the whole schedule exports to CSV."
       methodsHeading="A schedule is a budget you can see"
