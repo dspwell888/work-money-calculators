@@ -502,7 +502,20 @@ export function useUrlState<T>(
         `${window.location.pathname}#${encode(state)}`,
       );
     }, 400);
-    return () => window.clearTimeout(id);
+    // Next treats replaceState as a navigation, so a write that lands after a
+    // link click cancels the click. Leaving the page wins over saving the URL.
+    const onLinkClick = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (link && !link.getAttribute("href")?.startsWith("#")) {
+        window.clearTimeout(id);
+      }
+    };
+    document.addEventListener("click", onLinkClick, true);
+    return () => {
+      window.clearTimeout(id);
+      document.removeEventListener("click", onLinkClick, true);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, hydrated]);
 
