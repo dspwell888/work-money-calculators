@@ -21,13 +21,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run check
       - run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://paytimetools.com
+      # After the build: tsc needs the route types Next generates.
+      - run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
