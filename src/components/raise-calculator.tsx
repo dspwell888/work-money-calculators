@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Check, Copy, Link2, Plus, Printer, X } from "lucide-react";
 
+import { writeHash } from "@/components/calc-ui";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -192,8 +193,7 @@ export function RaiseCalculator() {
   React.useEffect(() => {
     if (!hydrated) return;
     const id = window.setTimeout(() => {
-      const url = `${window.location.pathname}#${encodeState(state)}`;
-      window.history.replaceState(null, "", url);
+      writeHash(encodeState(state));
     }, 400);
     return () => window.clearTimeout(id);
   }, [state, hydrated]);

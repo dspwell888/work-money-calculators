@@ -461,6 +461,22 @@ export function deltaTone(value: number): "gain" | "loss" | "neutral" {
 }
 
 /**
+ * Save calculator state in the address bar.
+ *
+ * Next patches history.replaceState on the instance and treats each call as a
+ * navigation, which cancels a link click that is still loading. Only the hash
+ * changes here, so call the native method and keep Next's own history state.
+ */
+export function writeHash(encoded: string): void {
+  History.prototype.replaceState.call(
+    window.history,
+    window.history.state,
+    "",
+    `${window.location.pathname}#${encoded}`,
+  );
+}
+
+/**
  * Restore state from the URL fragment after mount and keep the address bar
  * shareable. Legacy query-string links remain readable. Static HTML is built
  * once for every visitor, so reading
@@ -496,26 +512,9 @@ export function useUrlState<T>(
   React.useEffect(() => {
     if (!hydrated) return;
     const id = window.setTimeout(() => {
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}#${encode(state)}`,
-      );
+      writeHash(encode(state));
     }, 400);
-    // Next treats replaceState as a navigation, so a write that lands after a
-    // link click cancels the click. Leaving the page wins over saving the URL.
-    const onLinkClick = (event: MouseEvent) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      const link = (event.target as Element | null)?.closest?.("a[href]");
-      if (link && !link.getAttribute("href")?.startsWith("#")) {
-        window.clearTimeout(id);
-      }
-    };
-    document.addEventListener("click", onLinkClick, true);
-    return () => {
-      window.clearTimeout(id);
-      document.removeEventListener("click", onLinkClick, true);
-    };
+    return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, hydrated]);
 
